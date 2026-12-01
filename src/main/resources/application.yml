@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: gold-trading-ledger
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledger
+    username: ledger
+    password: ledger
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+  mvc:
+    problemdetails:
+      enabled: true
+
+ledger:
+  outbox:
+    topic: ledger.events
+    poll-interval-ms: 500
+    batch-size: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
