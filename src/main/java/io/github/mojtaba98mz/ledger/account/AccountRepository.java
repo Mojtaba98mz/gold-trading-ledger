@@ -36,7 +36,7 @@ public class AccountRepository {
         return em.createQuery("select a.id from Account a where a.ownerId = :owner and a.asset = :asset", UUID.class)
                 .setParameter("owner", ownerId)
                 .setParameter("asset", asset)
-                .getResultStream()
+                .getResultList().stream()
                 .findFirst();
     }
 
