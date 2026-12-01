@@ -28,7 +28,7 @@ public class LedgerTransactionRepository {
     public Optional<LedgerTransaction> findByIdempotencyKey(String key) {
         return em.createQuery("select t from LedgerTransaction t where t.idempotencyKey = :key", LedgerTransaction.class)
                 .setParameter("key", key)
-                .getResultStream()
+                .getResultList().stream()
                 .findFirst();
     }
 }
